@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>The Bear Lovers — Contact Us</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700|Sonsie+One" rel="stylesheet">
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #000;
+        color: #fff;
+        padding: 8px 16px;
+        text-decoration: none;
+        font-weight: bold;
+        z-index: 100;
+      }
+      .skip-link:focus { top: 0; }
+      /* Required field indicator */
+      label .required {
+        color: #c0392b;
+        font-weight: bold;
+        margin-left: 2px;
+        aria-hidden: true;
+      }
+      fieldset {
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      legend {
+        font-weight: bold;
+        padding: 0 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-form">Skip to main content</a>
+
+    <header class="header">
+      <h1>Contact us</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bears.html">Our bears</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="content" id="main-form">
+      <h2>Personal details</h2>
+
+      <!-- FIX FORM 1: мітки <label> прив'язані через for/id до кожного поля -->
+      <!-- FIX FORM 2: required на обов'язкових полях (всі крім newsletter і shipping) -->
+      <!-- FIX FORM 3: пов'язані елементи згруповані у <fieldset> з <legend> -->
+
+      <form>
+        <!-- FIELDSET 1: Personal details -->
+        <fieldset>
+          <legend>Personal details</legend>
+
+          <div>
+            <!-- FIX FORM 1: label для select -->
+            <!-- FIX FORM 2: required -->
+            <label for="title">
+              Title <span class="required" aria-hidden="true">*</span>
+            </label>
+            <select id="title" name="title" required aria-required="true">
+              <option value="">--Please choose an option--</option>
+              <option value="mr">Mr</option>
+              <option value="mrs">Mrs</option>
+              <option value="ms">Ms</option>
+              <option value="dr">Dr</option>
+            </select>
+          </div>
+
+          <div>
+            <!-- FIX FORM 1: label для First name -->
+            <label for="fname">
+              First name <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="fname" name="fname" required aria-required="true" autocomplete="given-name">
+          </div>
+
+          <div>
+            <!-- FIX FORM 1: label для Last name -->
+            <label for="lname">
+              Last name <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="lname" name="lname" required aria-required="true" autocomplete="family-name">
+          </div>
+
+          <div>
+            <!-- FIX FORM 1: label для Email -->
+            <label for="email">
+              Email address <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input type="email" id="email" name="email" required aria-required="true" autocomplete="email">
+          </div>
+
+          <div>
+            <!-- FIX FORM 1: label для checkbox — newsletter НЕ обов'язковий -->
+            <label for="newsletter">Signup to our newsletter?</label>
+            <input type="checkbox" id="newsletter" name="newsletter">
+          </div>
+        </fieldset>
+
+        <!-- FIELDSET 2: FIX FORM 3: grouped shipping options -->
+        <fieldset>
+          <legend>Shipping option</legend>
+          <div>
+            <input type="radio" id="express" name="shipping" value="express">
+            <label for="express">Express</label>
+          </div>
+          <div>
+            <input type="radio" id="standard" name="shipping" value="standard">
+            <label for="standard">Standard</label>
+          </div>
+        </fieldset>
+
+        <p><span class="required" aria-hidden="true">*</span> Required fields</p>
+        <input type="submit" value="Send">
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p>Copyright 2050 by The Bear Lovers, Inc.</p>
+    </footer>
+  </body>
+</html>

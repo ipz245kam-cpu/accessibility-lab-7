@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- FIX 2: lang="en-GB" — встановлено британську англійську -->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <!-- FIX 1: релевантний заголовок сторінки -->
+    <title>The Bear Lovers — Bear Blog: Facts, Sounds & Best Picks 2020</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700|Sonsie+One" rel="stylesheet">
+    <style>
+      /* FIX 3: skip link — видимий при фокусуванні */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #000;
+        color: #fff;
+        padding: 8px 16px;
+        text-decoration: none;
+        font-weight: bold;
+        z-index: 100;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
+      /* FIX 7: покращений контраст кольорів */
+      body {
+        color: #1a1a1a;
+        background: #fff;
+      }
+      .header {
+        background: #1a5276;
+        color: #fff;
+      }
+      .header a {
+        color: #fff;
+      }
+      .content {
+        background: #fff;
+        color: #1a1a1a;
+      }
+      .footer {
+        background: #1a5276;
+        color: #fff;
+      }
+      .footer a {
+        color: #f0f0f0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- FIX 3: посилання для пропуску навігації -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- FIX 5: landmark <header> замість <div class="header"> -->
+    <header class="header">
+      <h1>Bear Blog</h1>
+      <!-- FIX 5: landmark <nav> -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <!-- FIX 6: видалено штучні tabindex -->
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bears.html">Our bears</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- FIX 5: landmark <main> з id для skip link -->
+    <main class="content" id="main-content">
+
+      <!-- FIX 4: логічна ієрархія заголовків — h2 замість <font size="7"> -->
+      <h2>Bear sounds</h2>
+      <audio controls aria-label="Bear sounds audio player">
+        <source src="media/bear.mp3" type="audio/mp3">
+        <source src="media/bear.ogg" type="audio/ogg">
+        <p>It looks like your browser doesn't support HTML audio players.</p>
+      </audio>
+
+      <!-- FIX 4: заголовок h2 -->
+      <h2 id="best-picks">Best Picks 2020</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Bear</th>
+            <th scope="col">Favourite food</th>
+            <th scope="col">Habitat</th>
+            <th scope="col">Conservation status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Polar bear</td>
+            <td>Fish</td>
+            <td>Arctic</td>
+            <td>Vulnerable</td>
+          </tr>
+          <tr>
+            <td>Grizzly bear</td>
+            <td>Fish</td>
+            <td>Mountain forest</td>
+            <td>Least concern</td>
+          </tr>
+          <tr>
+            <td>Brown bear</td>
+            <td>Berries</td>
+            <td>Mountain forest</td>
+            <td>Least concern</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- FIX 4: заголовок h2 -->
+      <h2>What do we do?</h2>
+      <p>We are the Bear lovers, a group of passionate zoology enthusiasts and zoo workers who have dedicated their lives to making sure all bears are treated well and kept safe.</p>
+
+      <!-- FIX 4: заголовок h2 -->
+      <h2>Panda bear</h2>
+      <!-- FIX 8: alt текст для зображень -->
+      <img src="media/panda.jpg" alt="A giant panda bear sitting in a bamboo forest">
+      <!-- FIX 9: <blockquote> для цитат -->
+      <blockquote>
+        <p>"We love you panda bear!"</p>
+        <cite>— The Bear Lovers group</cite>
+      </blockquote>
+
+      <h2>Spectacled bear</h2>
+      <img src="media/spectacled.jpg" alt="A spectacled bear with distinctive facial markings">
+      <blockquote>
+        <p>"The spectacled bear, also known as the Andean bear or Andean short-faced bear, is the last remaining short-faced bear."</p>
+        <cite>— Wikipedia</cite>
+      </blockquote>
+
+      <h2>Sloth bear</h2>
+      <img src="media/sloth.jpg" alt="A sloth bear with its distinctive long snout and shaggy fur">
+      <blockquote>
+        <p>"The sloth bear is an insectivorous bear species native to the Indian subcontinent."</p>
+        <cite>— Wikipedia</cite>
+      </blockquote>
+
+    </main>
+
+    <!-- FIX 5: landmark <footer> -->
+    <footer class="footer">
+      <p>Copyright 2050 by The Bear Lovers, Inc.</p>
+      <!-- FIX 10: aria-label на посиланнях -->
+      <!-- FIX 11: групування посилань у <ul> -->
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="contact.html" aria-label="Contact The Bear Lovers team">Contact us</a></li>
+          <li><a href="about.html" aria-label="About The Bear Lovers organisation">About</a></li>
+          <li><a href="privacy.html" aria-label="Read our privacy policy">Privacy policy</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>
